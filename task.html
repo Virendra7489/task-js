@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+   
+<body>
+    <table id="table" border="3">
+      <tr>
+        <th>column1</th>
+        <th>column2</th>
+        <th>column3</th>
+      </tr>
+    </table><br>
+    <button id="add-rows">add row</button>
+    <button onclick="remove()">remove column</button>
+    <script>
+          let btn = document.getElementById('add-rows');
+          let table=document.getElementById('table');
+          let count = 0;
+          btn.addEventListener('click',function(){
+               count++;
+              var row= document.createElement('tr');
+              
+              let cell1 = document.createElement('td');
+              cell1.innerHTML=`hello${count}`;
+              let cell2 = document.createElement('td');
+              cell2.innerHTML=`hello${count}`;
+              let cell3 = document.createElement('td');
+              cell3.innerHTML=`hello${count}`;
+              row.appendChild(cell1);
+              row.appendChild(cell2);
+              row.appendChild(cell3);
+              table.appendChild(row);
+          });
+          function remove(){
+            if(table.rows.length>1){
+                table.deleteRow(table.rows.length-1);
+                count--;
+            }
+          }
+    </script>
+</body>
+</html>
